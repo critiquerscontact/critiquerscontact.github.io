@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Longtalk: ask out loud, take your time</title>
+<meta name="description" content="Longtalk is a voice app for iPhone. Speak a long question at your own pace, then listen to a full answer read aloud while the text follows along.">
+<meta property="og:title" content="Longtalk">
+<meta property="og:description" content="Ask out loud. Take your time. A voice app for iPhone that lets you finish your thought and hear a full answer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffba14'/%3E%3Cpath d='M 4 50 C 14 36, 24 36, 32 50 S 52 64, 62 50 S 82 38, 96 48' fill='none' stroke='%231f1a10' stroke-width='7.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #fbf8f1; --fg: #17140d; --muted: #6b6457; --line: #e6dfcf; --card: #ffffff;
+    --gold: #ffba14; --ongold: #1f1a10; --ink: #9a6f06; --glow: rgba(255,186,20,.30);
+    --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e0f11; --fg: #ececee; --muted: #9a978f; --line: #2a2b2f; --card: #18191c; --ink: #ffba14; --glow: rgba(255,186,20,.16); }
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  .top { max-width: 1120px; margin: 0 auto; padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.2px; text-decoration: none; }
+  .brand svg { width: 32px; height: 32px; border-radius: 8px; }
+  .by { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .by:hover { color: var(--fg); }
+
+  .hero { max-width: 1120px; margin: 0 auto; padding: 4px 28px 56px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .3px; color: var(--ink); text-transform: uppercase; margin-bottom: 18px; }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: block; }
+  h1 { font-family: var(--display); font-weight: 650; font-size: clamp(44px, 6.4vw, 80px); line-height: 1.02; letter-spacing: -1.5px; margin-bottom: 24px; font-variation-settings: "opsz" 144; }
+  h1 em { font-style: italic; font-weight: 500; color: var(--ink); }
+  .lede { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 31em; margin-bottom: 30px; }
+  .lede q { color: var(--fg); font-weight: 600; quotes: "\201C" "\201D"; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .pill.solid { background: var(--gold); color: var(--ongold); }
+  .pill.ghost { border: 1px solid var(--line); color: var(--fg); }
+  .pill svg { width: 18px; height: 18px; }
+
+  .stage { position: relative; display: flex; justify-content: center; }
+  .stage::before { content: ""; position: absolute; inset: 8% 4% 6%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); filter: blur(10px); }
+  .stage iframe { position: relative; display: block; height: min(790px, calc(100svh - 92px)); min-height: 560px; width: auto; max-width: 100%; aspect-ratio: 390 / 844; border: 0; background: transparent; filter: drop-shadow(0 22px 34px rgba(0,0,0,.22)); }
+
+  .band { border-top: 1px solid var(--line); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 72px 28px; }
+  h2 { font-family: var(--display); font-weight: 650; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.8px; margin-bottom: 14px; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 40em; margin-bottom: 40px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px 24px 28px; }
+  .step .n { font-family: var(--display); font-size: 40px; line-height: 1; color: var(--ink); margin-bottom: 14px; }
+  .step h3 { font-size: 19px; letter-spacing: -.2px; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 16px; }
+
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .feature { padding: 22px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+  .feature svg { width: 26px; height: 26px; color: var(--ink); margin-top: 2px; }
+  .feature h3 { font-size: 18px; margin-bottom: 4px; letter-spacing: -.2px; }
+  .feature p { color: var(--muted); font-size: 16px; }
+
+  .note { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 34px 34px; }
+  .note h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 8px; }
+  .note p { color: var(--muted); font-size: 17px; max-width: 36em; }
+
+  footer { max-width: 1120px; margin: 0 auto; padding: 28px 28px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--fg); }
+
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; } .d4 { animation-delay: .35s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 8px; gap: 28px; }
+    .lede { font-size: 18px; }
+    .steps { grid-template-columns: 1fr; }
+    .features { grid-template-columns: 1fr; }
+    .note { grid-template-columns: 1fr; }
+    .stage iframe { width: min(340px, 100%); height: auto; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/longtalk/" aria-label="Longtalk">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ffba14"/><path d="M 4 50 C 14 36, 24 36, 32 50 S 52 64, 62 50 S 82 38, 96 48" fill="none" stroke="#1f1a10" stroke-width="7.5" stroke-linecap="round"/></svg>
+    Longtalk
+  </a>
+  <a class="by" href="/">by CQ</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow rise d1"><i></i>Coming to iPhone</p>
+      <h1 class="rise d2">Ask out loud.<br><em>Take your time.</em></h1>
+      <p class="lede rise d3">Longtalk is a voice app for thinking out loud. Speak a long question, pause as often as you like, and say <q>that's my question</q> when you're done. Then listen to a full answer, read aloud, while the words follow along on screen.</p>
+      <div class="cta rise d4">
+        <a class="pill solid" href="mailto:longtalk@cqandcompany.com?subject=Longtalk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+          Get in touch
+        </a>
+        <a class="pill ghost" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="stage">
+      <iframe src="hero.html?embed=1" title="Longtalk screen: a spoken question and the answer being read aloud" loading="eager"></iframe>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>A conversation that waits for you</h2>
+      <p class="sub">Most voice assistants answer the moment you pause. Longtalk lets you finish the whole thought first.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Speak at your own pace</h3><p>Think out loud, stop, start again. Your words fill a bubble on screen, and pauses never cut you off.</p></div>
+        <div class="step"><div class="n">2</div><h3>Say when you're done</h3><p>End your turn by saying "that's my question", or tap Send. Nothing goes out before that.</p></div>
+        <div class="step"><div class="n">3</div><h3>Listen to the full answer</h3><p>The answer is read aloud from start to finish, and the sentence being read is highlighted as it goes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Made for listening</h2>
+      <p class="sub">Use it on a walk, in the kitchen, or with your phone in your pocket.</p>
+      <div class="features">
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5 A8 8 0 1 1 4.6 9"/><path d="M10 1.8 L7.2 4.6 L10.2 6.9"/></svg>
+          <div><h3>Pause and rewind</h3><p>Pause any time, jump back 10, 30 or 60 seconds, or hear the answer from the start.</p></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4.5 20c1.6-3.3 4.4-5 7.5-5s5.9 1.7 7.5 5"/></svg>
+          <div><h3>Choose a voice</h3><p>Pick from a range of voices to read your answers. The one you choose appears by name above each answer.</p></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+          <div><h3>Works with the screen off</h3><p>Keep talking with the phone locked. Short sounds tell you when Longtalk is listening, thinking and answering.</p></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          <div><h3>Current answers, remembered context</h3><p>Answers can draw on a web search, and Longtalk remembers useful facts from earlier conversations.</p></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 6v5.6c0 4.6 3.1 8.3 7.5 9.6 4.4-1.3 7.5-5 7.5-9.6V6z"/></svg>
+          <div><h3>Text, not your voice</h3><p>Speech is turned into text on your iPhone where the device supports it. Longtalk sends OpenAI the text needed to write the answer, never your voice recording.</p></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
+          <div><h3>English and Korean</h3><p>Talk in English or Korean. The screen, the end phrase and the voices follow your choice.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="note">
+        <div>
+          <h2>Longtalk is on its way</h2>
+          <p>We're getting ready to launch on iPhone in the US and South Korea. Questions, press or partnership enquiries are welcome.</p>
+        </div>
+        <a class="pill solid" href="mailto:longtalk@cqandcompany.com?subject=Longtalk">longtalk@cqandcompany.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 CQ (씨큐). Longtalk is made by CQ.</span>
+  <a href="/">cqandcompany.com</a>
+</footer>
+
+</body>
+</html>

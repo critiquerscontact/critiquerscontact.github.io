@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Longtalk chat screen, English (round 4, A4)</title>
+<!--
+English version (2026-12-13), for the Longtalk product page hero: the final chat screen per DECISIONS 2026-12-13 (round 4
+A4 voice tag, R2 rewind keys, no "Show full answer" handle). Voice = default F1, English name Claire, portrait
+portraits/current/en/F1.jpg at 96 px. Strings follow Sources/App/UIText.swift; end keyword "that's my question";
+대화 종료 shown as "End chat" (the app's "End conversation" does not fit the 156 pt button). Sentence timing by words
+(WPS). Query: ?embed=1 renders one playing phone scaled to the window for an iframe (a still under reduced motion);
+?still=1&t=<s>&theme= as before.
+Round 4 (owner 2026-12-12): 3f with R2 rewind keys, plus the voice's portrait (F2 하린, voice colour coral #f65a41
+sampled from the portrait's shirt) in four placements, one phone each on one clock:
+A1 32 pt avatar beside the first line of every answer block (answer column indented 40 pt);
+A2 28 pt avatar with a voice-coloured ring in the dock status line (ring pulses with the waveform while answering);
+A3 96 pt avatar between the column and the live bubble while listening and thinking (breathing while thinking),
+   one 0.5 s matched move into the dock status line when reading starts and back when the answer ends;
+A4 name row (24 pt avatar + 하린, muted 15 pt) above the first paragraph of every answer block.
+Fallback for a voice with no portrait (Apple voice): the Longtalk wave in a circle, shown in an inset under each phone.
+Query: ?still=1&t=<s>&o=A1..A4&mark=1&theme=.
+Round 3f (owner 2026-12-12): 3e with a new bottom dock. Large controls line = two 62 pt buttons, about 40/60:
+대화 종료 (phone.down icon, bubble fill, foreground ink) and the state button (보내기 / 취소 / 일시정지 / 이어 듣기,
+today's colours). Playback row (reading and paused only) has no captions: 44 pt keys with icon and 15 pt text inside;
+처음부터 icon only, three rewind keys per variant (R1 "« 1분 / « 30초 / « 10초", R2 gobackward.60/30/10 style icon only),
+답변 종료 = wider key with x icon + text. Query: ?still=1&t=<s>&r=R1|R2&pause=1&mark=1&theme=.
+Round 3e (owner 2026-12-12): 3d with the top fade band fixed at G3 (64 pt, 8 pt under the floating question or the gear
+line). When an answer ends, the conversation becomes one bottom-anchored chat column again in one eased 0.65 s move:
+older history, then the question, then this answer's paragraphs (small, faint), then the new live bubble. The question
+follows the column as position: sticky would: it stays stuck at the top line until the column under it comes down far
+enough, then un-sticks (collapsed copy crossfades into the full bubble) and rides down above the answer's first
+paragraph; older history comes down with it. Two earlier exchanges are kept as history (history-only copies keep the
+loop seam exact). Query: ?still=1&t=<s>&theme=.
+Round 3d (owner 2026-12-12): 3c with (1) question bubble text at the rendered size of an unfocused AI paragraph
+(27 pt x 18/27 = 18 pt, line height 39.15 x 18/27 = 26.1 pt, tracking -0.27), regular weight, foreground colour, and
+(2) the top fade band compared at four heights on one clock: G1 140, G2 96, G3 64, G4 40 pt, starting at the floating
+question's bottom edge + 8 pt (or the gear line + 8 pt), plus a slider phone (24-160 pt). The carousel keeps the
+sentence being read below the band (its top margin is at least the band's bottom). Query: ?g=G1..G4 or ?band=<pt>
+with &still=1&t=<s> renders one phone for stills.
+Round 3c (owner 2026-12-12): as 3b, but nothing fades out as a whole when it moves up. Paragraphs, history and a
+non-floating question keep their style and keep rising; an eased vertical mask over the top of the content column
+(transparent at the gear line or at the floating question's bottom edge, opaque 140 pt lower) fades them line by line.
+The -2 paragraph keeps the faint small style and rises into the band. The loop seam uses a history-only copy of the
+long answer instead of fading it.
+Round 3b (owner 2026-12-12): the sent question behaves like position: sticky in a chat column. It turns solid where it
+was spoken, the thinking dots and the answer attach below it, the paragraph carousel pushes it up (its bottom follows the
+answer's first paragraph), and at the gear's line it sticks, collapses to two lines + 더 보기, and the answer passes
+under it with a 24 pt fade. The next sent question makes it leave. Two turns loop: a long answer (floats) and a short
+one (never reaches the top). Status count C2. Query: ?t=<s>&still=1, &theme=light|dark. Same 440 x 956 pt screen.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --page:#eef0f3; --pagefg:#141414; --pagemuted:#6e6e73; --cardline:#dcdde2;
+    --bg:#ffffff; --fg:#141414; --muted:#6e6e73; --faint:#b9b9bf; --bubble:#f0f0f3; --line:#e5e5ea;
+    --accent:#ffba14; --onaccent:#1f1a10; --ink:#9a6f06; --stop:#1c1c1e; --onstop:#ffffff;
+    --sent: rgba(255,186,20,.28);
+    --glass: rgba(255,255,255,.92); --glassedge: rgba(0,0,0,.05); --glassshadow: 0 3px 10px rgba(0,0,0,.09);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      --page:#18191c; --pagefg:#ececee; --pagemuted:#98989f; --cardline:#34353a;
+      --bg:#0e0f11; --fg:#ececee; --muted:#98989f; --faint:#55555b; --bubble:#1e1f22; --line:#2a2b2f;
+      --ink:#ffba14; --stop:#ececee; --onstop:#0e0f11; --sent: rgba(255,186,20,.22);
+      --glass: #18191c; --glassedge: rgba(255,255,255,.10); --glassshadow: 0 2px 8px rgba(0,0,0,.4);
+    }
+  }
+  :root.dark {
+    --page:#18191c; --pagefg:#ececee; --pagemuted:#98989f; --cardline:#34353a;
+    --bg:#0e0f11; --fg:#ececee; --muted:#98989f; --faint:#55555b; --bubble:#1e1f22; --line:#2a2b2f;
+    --ink:#ffba14; --stop:#ececee; --onstop:#0e0f11; --sent: rgba(255,186,20,.22);
+    --glass: #18191c; --glassedge: rgba(255,255,255,.10); --glassshadow: 0 2px 8px rgba(0,0,0,.4);
+  }
+  body { font-family: -apple-system, system-ui, "Apple SD Gothic Neo", sans-serif; background: var(--page); color: var(--pagefg); word-break: keep-all; }
+  body.single { background: var(--bg); }
+
+  body { font-family: -apple-system, system-ui, "Apple SD Gothic Neo", sans-serif; }
+  .page { padding: 0 28px 60px; }
+  .page h1 { font-size: 24px; margin: 26px 0 6px; }
+  .page .intro { color: var(--pagemuted); font-size: 15px; line-height: 1.6; margin-bottom: 8px; max-width: 900px; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0 18px; }
+  .ctl button { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 16px; border-radius: 20px; border: 1px solid var(--cardline); background: var(--bg); color: var(--pagefg); cursor: pointer; }
+  .ctl button.primary { background: var(--accent); color: var(--onaccent); border-color: var(--accent); min-width: 100px; }
+  .ctl button.on { background: var(--pagefg); color: var(--page); }
+  .ctl .clock { font-size: 14px; color: var(--pagemuted); font-variant-numeric: tabular-nums; min-width: 180px; }
+  .page .phone { border-radius: 44px; box-shadow: 0 10px 30px rgba(0,0,0,.18); outline: 1px solid var(--cardline); }
+  body.single { background: var(--bg); }
+
+  .phone { width: 390px; height: 844px; overflow: hidden; position: relative; background: var(--bg); }
+  .screen { width: 440px; height: 956px; transform-origin: 0 0; transform: scale(0.886364); position: absolute; left: 0; top: 0; overflow: hidden;
+    background: var(--bg); color: var(--fg); font-family: -apple-system, "SF Pro Text", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+  .screen .abs { position: absolute; }
+  .sb { position: absolute; left: 0; top: 0; width: 440px; height: 62px; }
+  .sb .time { position: absolute; left: 24px; width: 98px; top: 20px; text-align: center; font-size: 17px; font-weight: 600; letter-spacing: -.2px; }
+  .sb .icons { position: absolute; right: 30px; top: 22px; display: flex; gap: 7px; align-items: center; }
+  .glass { background: var(--glass); box-shadow: var(--glassshadow), 0 0 0 .5px var(--glassedge); }
+  .gear { left: 16px; top: 66px; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+  .gear svg { width: 25px; height: 25px; }
+
+  /* bubbles: WhatsApp-style sent message, tail at the bottom-right corner */
+  .bub { position: absolute; border-radius: 18px 18px 4px 18px; padding: 7.5px 12.5px 8.5px; border: 1.5px solid transparent; color: var(--fg); }
+  .bub .tail { position: absolute; right: -8.5px; bottom: -1.5px; width: 8px; height: 13px; display: block; }
+  .bub .qt { font-size: 18px; line-height: 26.1px; font-weight: 400; letter-spacing: -.267px; }
+  .bub.top { background: var(--sent); max-width: 337px; }
+  .bub.top .tail { fill: var(--sent); }
+  .bub.top .qt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bub .more { margin-top: 3px; font-size: 13px; line-height: 17px; font-weight: 600; color: var(--ink); text-align: right; }
+  .bub.live { max-width: 313.6px; overflow: hidden; }
+  .bub.live .kw { color: var(--muted); }
+  .bub .ldot { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin: 8.55px 1px; }
+  #measure { visibility: hidden; left: 0; top: 0; }
+
+  /* stage: caption carousel and chat history, between the top line and the dock */
+  .stage { left: 24px; width: 392px; overflow: hidden; }
+  .pl { position: absolute; left: 0; top: 0; width: 392px; font-size: 27px; line-height: 39.15px; font-weight: 600; letter-spacing: -.4px; transform-origin: 0 0; text-wrap: pretty; }
+  .tdots { left: 0; display: flex; gap: 8px; }
+  .tdots i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: block; }
+  .handle { left: 0; width: 440px; text-align: center; font-size: 14px; line-height: 17px; color: var(--ink); }
+
+  /* dock */
+  .dline { left: 0; width: 440px; height: 1px; background: var(--line); }
+  .pbar { left: 0; height: 3px; background: var(--accent); }
+  .status { left: 20px; width: 400px; height: 20px; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 17px; color: var(--muted); white-space: nowrap; }
+  .status b { color: var(--fg); font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+  .bars { display: inline-flex; gap: 2px; align-items: center; height: 16px; flex: none; }
+  .bars i { width: 3px; height: 16px; background: var(--accent); border-radius: 2px; display: block; transform-origin: 50% 50%; }
+  .pdots { display: inline-flex; gap: 5px; margin-left: 4px; }
+  .pdots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+  /* round 3f: caption-free keys, text inside */
+  .keys { left: 20px; width: 400px; display: flex; gap: 6px; }
+  .kb { flex: 1 1 auto; height: 44px; padding: 0 7px; border-radius: 12px; background: var(--bubble); color: var(--fg); display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 15px; line-height: 18px; font-weight: 600; letter-spacing: -.2px; white-space: nowrap; }
+  .kb svg { width: 17px; height: 17px; flex: none; }
+  .kb.k-home { flex: 0 0 auto; }
+  .kb.k-home svg { width: 18px; height: 18px; }
+  .kb.k-end { flex: 1.4 1 auto; gap: 6px; }
+  .kb.k-end svg { width: 13px; height: 13px; }
+  .kb .chev { width: 13px; height: 13px; }
+  .kb .gb { width: 27px; height: 27px; }
+  .endbig, .big { top: 852px; height: 62px; border-radius: 31px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; font-weight: 600; letter-spacing: -.3px; white-space: nowrap; }
+  .endbig { left: 20px; width: 156px; background: var(--bubble); color: var(--fg); }
+  .endbig svg { width: 24px; height: 24px; flex: none; }
+  .big { left: 186px; width: 234px; }
+  .big svg { width: 21px; height: 21px; flex: none; }
+  .mark { border: 2px solid #ff3b30; border-radius: 10px; pointer-events: none; }
+  /* round 4: voice avatar */
+  :root { --voice: #f65a41; }
+  .av { position: absolute; border-radius: 50%; overflow: hidden; background: #fff; }
+  .av img, .sav img, .fbw svg { width: 100%; height: 100%; display: block; }
+  .opt-A1 .col .pl { left: 64px; width: 352px; }
+  .col .av1 { left: 24px; width: 32px; height: 32px; box-shadow: 0 0 0 1px var(--line); }
+  .sav { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; flex: none; background: #fff; box-shadow: 0 0 0 2px var(--voice); }
+  .status .sav + span b:first-child { margin-right: 0; }
+  .col .tag { position: absolute; left: 24px; display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+  .tag .tav { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; flex: none; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .tag .tav img { width: 100%; height: 100%; display: block; }
+  .bigav { z-index: 5; left: 0; top: 0; width: 96px; height: 96px; transform-origin: 0 0; box-shadow: 0 0 0 3px var(--voice); }
+  .markon .avm { outline: 2px solid #ff3b30; outline-offset: 3px; }
+  .markon .col .avm { outline-offset: 2px; }
+  .fbw { display: block; border-radius: 50%; overflow: hidden; flex: none; }
+  .insets { display: flex; flex-direction: column; gap: 8px; width: 390px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--cardline); border-radius: 14px; background: var(--bg); color: var(--fg); box-sizing: border-box; }
+  .insets .cap { font-size: 13px; color: var(--pagemuted); }
+  .insets .row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .insets .row b { color: var(--fg); font-weight: 600; }
+  .insets .para { font-size: 16px; line-height: 23px; color: var(--faint); font-weight: 600; }
+  .big.accent { background: var(--accent); color: var(--onaccent); }
+  .big.wait { background: var(--line); color: var(--muted); }
+  .big.stop { background: var(--stop); color: var(--onstop); }
+  /* round 3b: chat column; question bubbles flow with the answer and stick at the top line */
+  .col { left: 0; top: 40px; width: 440px; overflow: hidden; }
+  .bub.qf { background: var(--sent); max-width: 313.6px; }
+  .bub.qf .tail { fill: var(--sent); }
+  .bub .qt.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bub.qc .qt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bub.fl { z-index: 4; top: 66px; opacity: 0; }
+  .gear { z-index: 5; }
+  .grid { display: flex; flex-wrap: wrap; gap: 26px 22px; }
+  .cell h3 { font-size: 18px; margin: 0 0 10px; display: flex; gap: 10px; align-items: baseline; }
+  .cell h3 .big2 { font-size: 24px; font-weight: 800; color: var(--ink); }
+  .cell h3 .sub { font-size: 14px; font-weight: 500; color: var(--pagemuted); }
+  .cell input[type=range] { width: 390px; margin: 0 0 10px; accent-color: var(--accent); }
+  .bars.still i { background: var(--muted); }
+  .col .pl { left: 24px; }
+  .bub.cur { z-index: 3; opacity: 0; }
+  body.embed { background: transparent; overflow: hidden; height: 100vh; }
+  body.embed .cell { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  body.embed .fitbox { width: 390px; height: 844px; flex: none; transform-origin: 50% 50%; }
+  body.embed .phone { border-radius: 52px; box-shadow: 0 0 0 9px #1c1c1e, 0 0 0 10.5px #3a3a3c; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+'use strict';
+const P = new URLSearchParams(location.search);
+const THEME = P.get('theme'), STILL = P.get('still') === '1';
+if (THEME === 'dark') document.documentElement.classList.add('dark');
+if (THEME === 'light') document.documentElement.classList.add('light');
+const DARK = THEME === 'dark' || (THEME !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+const TOK = DARK ? { fg: '#ececee', muted: '#98989f', faint: '#55555b' } : { fg: '#141414', muted: '#6e6e73', faint: '#b9b9bf' };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const RGB = { fg: rgb(TOK.fg), muted: rgb(TOK.muted), faint: rgb(TOK.faint) };
+const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * f));
+const css = c => `rgb(${c.join(',')})`;
+
+// ---------- content: two turns, a long answer (its question floats) and a short one (its question never reaches the top) ----------
+const Q1 = "We're spending four days in Seattle with my seven-year-old, and it will probably rain the whole time. What can we do indoors? We'll have a rental car, and we haven't booked a hotel yet.";
+const A1 = [['On rainy days in Seattle, the trick is to group indoor stops by neighborhood.'],
+  ['Spend day one at Seattle Center.', 'Seven-year-olds love the Pacific Science Center.'],
+  ['On day two, start at the Seattle Aquarium on the waterfront.', 'One more indoor stop nearby is plenty for the afternoon.'],
+  ['I can suggest a hotel close to both, so the drives stay short.']];
+const Q2 = "Where should we have lunch on day two? My kid doesn't like spicy food.";
+const A2 = [['Pike Place Market is a short walk from the aquarium, with plenty of mild options.', 'Clam chowder or a grilled cheese is an easy win with kids.']];
+const KW = ["that's", 'my', 'question'];
+
+// ---------- clock ----------
+const XU = 0.25, WPS = 3.0, GAP = 0.35, MOVE = 0.65, ROW = 0.35, XF = 0.25, SOLID = 0.25, LEAVE = 0.4, COLLAPSE = 0.3;
+function turn(i, q, ans, ls, w0, w1) {
+  const words = q.split(' ');
+  const wordT = words.map((_, j) => w0 + j * (w1 - w0) / (words.length - 1));
+  const kwT = KW.map((_, j) => w1 + 0.35 + 0.25 * j), send = kwT[kwT.length - 1] + 0.4, read = send + 1.6;
+  const S = [], FIRST = []; let t = read + 0.2;
+  ans.forEach((ss, p) => { FIRST[p] = S.length; ss.forEach((s, k) => {
+    const dur = s.split(/\s+/).length / WPS; S.push({ p, k, start: t, dur }); t += dur + GAP; }); });
+  return { i, q, ans, ls, words, wordT, kwT, send, read, S, FIRST, end: S[S.length - 1].start + S[S.length - 1].dur + 0.1 };
+}
+const T1 = turn(0, Q1, A1, 0, 1.0, 7.4);
+const T2 = turn(1, Q2, A2, T1.end + 0.3, T1.end + 1.2, T1.end + 4.6);
+const TT = [T1, T2];
+const LOOP = T2.end + 3.0;
+
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = x => { x = clamp01(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const lerp = (a, b, f) => a + (b - a) * f;
+const win = (t, a, b, d) => clamp01(ease((t - a) / d) - ease((t - b) / d));
+
+// ---------- icons ----------
+function gearSVG() {
+  const cx = 12, cy = 12, ro = 10.6, ri = 8.3, n = 8, pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i * 2 * Math.PI / n - Math.PI / 2;
+    for (const [r, d] of [[ri, -0.29], [ro, -0.165], [ro, 0.165], [ri, 0.29]]) pts.push([cx + r * Math.cos(a + d), cy + r * Math.sin(a + d)]);
+  }
+  const d = 'M' + pts.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join(' L') + ' Z';
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${d}"/><circle cx="12" cy="12" r="3.4"/></svg>`;
+}
+const XMARK = (w = 2.4) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"><path d="M3 3 L13 13 M13 3 L3 13"/></svg>`;
+const BACKEND = `<svg viewBox="0 0 18 18" fill="currentColor"><rect x="2.5" y="3" width="2.6" height="12" rx="1"/><path d="M15.5 3.6 v10.8 a.8 .8 0 0 1 -1.25 .66 L6.6 9.66 a.8 .8 0 0 1 0 -1.32 l7.65 -5.4 a.8 .8 0 0 1 1.25 .66z"/></svg>`;
+const PLAY = `<svg viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 3.2 v13.6 a1 1 0 0 0 1.5 .86 l11 -6.8 a1 1 0 0 0 0 -1.72 l-11 -6.8 a1 1 0 0 0 -1.5 .86z"/></svg>`;
+const DCHEV = `<svg class="chev" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5 L2.5 7 L7 11.5 M12 2.5 L7.5 7 L12 11.5"/></svg>`;
+// SF gobackward.N style: an open counter-clockwise ring, arrowhead at the top left, the number inside
+const GOBACK = n => `<svg class="gb" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 3.9 A10.6 10.6 0 1 1 4.6 9.2"/><path d="M11.6 0.9 L8.1 4.2 L11.9 7.1"/><text x="14" y="18.1" text-anchor="middle" font-size="${n > 9 ? 9.6 : 10.5}" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system, system-ui, sans-serif" letter-spacing="-.3">${n}</text></svg>`;
+const AVSRC = 'data:image/jpeg;base64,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';
+const VNAME = 'Claire', VCOLOR = '#1fa3a0';
+// Longtalk wave (app icon path, viewBox 100) in a gold circle: the fallback for a voice with no portrait
+const WAVE = px => `<span class="fbw" style="width:${px}px;height:${px}px"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffba14"/><path d="M -6 50 C 6 34, 18 34, 28 50 S 50 66, 62 50 S 84 36, 106 48" fill="none" stroke="#1f1a10" stroke-width="7.5" stroke-linecap="round"/></svg></span>`;
+const IMG = `<img alt="" src="${AVSRC}">`;
+const PAUSE = `<svg viewBox="0 0 20 20" fill="currentColor"><rect x="4" y="3" width="4.4" height="14" rx="1.2"/><rect x="11.6" y="3" width="4.4" height="14" rx="1.2"/></svg>`;
+const PLANE = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 2.6 a.9 .9 0 0 0 -1 -.2 L2.9 9.6 a.9 .9 0 0 0 -.05 1.66 l6.4 2.9 2.9 6.4 a.9 .9 0 0 0 1.66 -.05 L21.8 3.6 a.9 .9 0 0 0 -.2 -1z M10 13.2 l7.4 -7.4 -6.3 9.9z"/></svg>`;
+const CHEV = up => `<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${up ? 'M2.5 9.5 L7 5 L11.5 9.5' : 'M2.5 4.5 L7 9 L11.5 4.5'}"/></svg>`;
+const SB_ICONS = `
+  <svg width="19" height="12" viewBox="0 0 19 12" fill="currentColor"><rect x="0" y="8" width="3.2" height="4" rx=".8"/><rect x="5" y="5.5" width="3.2" height="6.5" rx=".8"/><rect x="10" y="3" width="3.2" height="9" rx=".8"/><rect x="15" y="0" width="3.2" height="12" rx=".8"/></svg>
+  <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.2c2.4 0 4.6.9 6.3 2.5l1.3-1.3C14 1.4 11.4.3 8.5.3S3 1.4.9 3.4l1.3 1.3C3.9 3.1 6.1 2.2 8.5 2.2z"/><path d="M8.5 5.6c1.5 0 2.8.5 3.9 1.5l1.3-1.3C12.3 4.5 10.5 3.7 8.5 3.7s-3.8.8-5.2 2.1l1.3 1.3c1.1-1 2.4-1.5 3.9-1.5z"/><path d="M8.5 9c.6 0 1.1.2 1.5.6L8.5 11.2 7 9.6c.4-.4.9-.6 1.5-.6z"/></svg>
+  <svg width="29" height="13" viewBox="0 0 29 13"><rect x=".5" y=".5" width="24.5" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.3" y="2.3" width="20.9" height="8.4" rx="2.2" fill="#34c759"/><path d="M26.4 4.4v4.2c.8-.3 1.3-1.1 1.3-2.1s-.5-1.8-1.3-2.1z" fill="currentColor" fill-opacity=".4"/><path d="M13.6 2.6 9.4 7.1h3l-1 3.3 4.2-4.5h-3z" fill="#fff"/></svg>`;
+const BARS = hs => `<span class="bars">${hs.map(h => `<i style="height:${h}px"></i>`).join('')}</span>`;
+
+
+const PHONE_DOWN = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 14.6c0-1.2.4-2.2 1.3-3C5.6 9.5 8.7 8.4 12 8.4s6.4 1.1 8.7 3.2c.9.8 1.3 1.8 1.3 3v1.3c0 .9-.8 1.6-1.7 1.5l-3.1-.4c-.8-.1-1.4-.8-1.4-1.6v-1.6c-1.2-.5-2.5-.7-3.8-.7s-2.6.2-3.8.7v1.6c0 .8-.6 1.5-1.4 1.6l-3.1.4c-.9.1-1.7-.6-1.7-1.5z"/></svg>`;
+const TAIL = `<svg class="tail" viewBox="0 0 8 13"><path d="M0 0 C0 6 2.2 10.6 8 13 L0 13 Z"/></svg>`;
+
+// ---------- DOM ----------
+const pl = (ss, cls) => `<div class="pl ${cls}">${ss.map(s => `<span>${s}</span>`).join(' ')}</div>`;
+const key = (cls, inner, label) => `<div class="kb ${cls}" role="button" aria-label="${label}">${inner}</div>`;
+const REW = { R1: [['1분', 60], ['30초', 30], ['10초', 10]].map(([s, n]) => key('k-rw', `${DCHEV}<span>${s}</span>`, `${n}초 전`)).join(''),
+              R2: [60, 30, 10].map(n => key('k-rw', GOBACK(n), `Back ${n}s`)).join('') };
+const qb = (id, q, cls) => `<div class="bub ${cls}" id="${id}"><div class="qt">${q}</div>${cls.includes('qc') || cls.includes('fl') ? '<div class="more">More</div>' : ''}${TAIL}</div>`;
+const phoneHTML = (rv, o) => `<div class="phone" id="phone"><div class="screen" id="scr">
+  <div class="abs col" id="col">${A1.map(ss => pl(ss, 'a0h')).join('')}${A2.map(ss => pl(ss, 'a1h')).join('')}${A1.map(ss => pl(ss, 'a0')).join('')}${A2.map(ss => pl(ss, 'a1')).join('')}
+    ${qb('h0', Q1, 'qf')}${qb('h1', Q2, 'qf')}${qb('f0', Q1, 'qf')}${qb('f1', Q2, 'qf')}
+    ${o === 'A1' ? ['a0', 'a1', 'a0h', 'a1h'].map(k => `<div class="av av1 avm" id="av-${k}" aria-label="${VNAME}">${IMG}</div>`).join('') : ''}
+    ${o === 'A4' ? ['a0', 'a1', 'a0h', 'a1h'].map(k => `<div class="tag avm" id="tg-${k}"><span class="tav">${IMG}</span><span>${VNAME}</span></div>`).join('') : ''}
+    <div class="abs tdots" id="tdots"><i></i><i style="opacity:.6"></i><i style="opacity:.3"></i></div></div>
+  <div class="sb"><div class="time">9:41</div><div class="icons">${SB_ICONS}</div></div>
+  ${qb('g0', Q1, 'qf cur')}${qb('g1', Q2, 'qf cur')}
+  ${qb('s0', Q1, 'qf fl')}${qb('c0', Q1, 'qf qc fl')}${qb('s1', Q2, 'qf fl')}${qb('c1', Q2, 'qf qc fl')}
+  <div class="abs gear glass" aria-label="Settings">${gearSVG()}</div>
+  <div class="bub live" id="live"></div>
+  <div class="bub live" id="measure"></div>
+  <div class="abs handle" id="handle" style="display:none"></div>
+  <div class="abs dline" id="dline"></div>
+  <div class="abs status${o === 'A2' ? ' avm' : ''}" id="st-listen">${o === 'A2' ? `<span class="sav">${IMG}</span>` : '<i class="dot"></i>'}<span><b>Listening</b> · Say "that's my question" to send</span></div>
+  <div class="abs status${o === 'A2' ? ' avm' : ''}" id="st-think">${o === 'A2' ? `<span class="sav">${IMG}</span>` : ''}<span><b>Thinking</b> · I'll read the answer as soon as it's ready</span></div>
+  <div class="abs status${o === 'A2' ? ' avm' : ''}" id="st-read"><span class="bars" id="bars" ${o === 'A2' || o === 'A3' ? 'style="display:none"' : ''}><i></i><i></i><i></i><i></i><i></i></span>${o === 'A2' ? `<span class="sav" id="sav">${IMG}</span>` : o === 'A3' ? '<span class="sav" id="sav" style="visibility:hidden"></span>' : ''}<span>${o === 'A2' || o === 'A3' ? `<b>${VNAME}</b> · ` : ''}<b id="st-rl">Answering</b><span id="c2"></span></span></div>
+  ${o === 'A3' ? `<div class="abs av bigav avm" id="bigav" aria-label="${VNAME}">${IMG}</div>` : ''}
+  <div class="abs keys" id="keys">${key('k-home', BACKEND, 'From start')}${REW[rv]}${key('k-end', `${XMARK(2.6)}<span>End answer</span>`, 'End answer')}</div>
+  <div class="abs endbig" id="b-end" role="button" aria-label="End chat">${PHONE_DOWN}<span>End chat</span></div>
+  <div class="abs big accent" id="b-send">${PLANE}<span>Send</span></div>
+  <div class="abs big wait" id="b-cancel">${XMARK(2.4)}<span>Cancel</span></div>
+  <div class="abs big stop" id="b-pause">${PAUSE}<span>Pause</span></div>
+  <div class="abs big accent" id="b-resume">${PLAY}<span>Resume</span></div>
+  <div class="abs mark" id="mark" style="opacity:0"></div>
+</div></div>`;
+const root = document.getElementById('root');
+const GS = [['G1', 140], ['G2', 96], ['G3', 64], ['G4', 40]];
+const ONE = P.get('band') != null ? +P.get('band') : 64;
+const RV = 'R2', MARK = P.get('mark') === '1';
+let PAUSED = P.get('pause') === '1';
+const EMBED = P.get('embed') === '1';
+const OPTS = ['A4'], OO = 'A4';
+if (EMBED) { document.body.classList.add('embed'); root.innerHTML = `<div class="cell opt-A4" data-band="64" data-o="A4"><div class="fitbox" id="fitbox">${phoneHTML(RV, 'A4')}</div></div>`; }
+else if (STILL) { document.body.classList.add('single'); root.innerHTML = `<div class="cell opt-${OO}${MARK ? ' markon' : ''}" data-band="${ONE}" data-o="${OO}">${phoneHTML(RV, OO)}</div>`; }
+else {
+  root.innerHTML = `<div class="page"><h1>Longtalk chat screen, English</h1>
+  <p class="intro">The final chat screen (round 4, voice tag A4, rewind keys R2, no full-answer handle) with English text, for the product page. Two turns repeat every ${LOOP.toFixed(0)} seconds. Voice: Claire (default voice F1). Add ?embed=1 for the hero version.</p>
+  <div class="ctl"><button class="primary" id="play">Pause</button><button id="restart">From start</button><button id="slow">0.5×</button><button id="pz">Show paused</button><span class="clock" id="clock"></span></div>
+  <div class="grid"><div class="cell opt-A4" data-band="64" data-o="A4">${phoneHTML(RV, 'A4')}</div></div></div>`;
+}
+// one instance per phone; the shared layout code below works on the bound one
+let $, col, live, meas, PE, PEH, FLOAT, UNSTICK, BANDV, OPT, TAGH = 0, CUR;
+const INST = [...root.querySelectorAll('.cell')].map(box => ({ box, opt: box.dataset.o, band: +box.dataset.band, FLOAT: [null, null], UNSTICK: [Infinity, Infinity] }));
+function bind(inst) {
+  $ = id => inst.box.querySelector('#' + id); col = $('col'); live = $('live'); meas = $('measure');
+  PE = [[...col.querySelectorAll('.pl.a0')], [...col.querySelectorAll('.pl.a1')]]; PEH = [[...col.querySelectorAll('.pl.a0h')], [...col.querySelectorAll('.pl.a1h')]];
+  FLOAT = inst.FLOAT; UNSTICK = inst.UNSTICK; BANDV = inst.band; OPT = inst.opt; TAGH = OPT === 'A4' ? 32 : 0;
+  if (inst.m) ({ HA, SR, HQ, HC, QT, LM } = inst.m);       // A1's narrower answer column wraps differently
+  CUR = inst;
+}
+const K = 18 / 27, PGAP = 24, HGAP = 16, QGAP = 20, GAPTOP = 2 * 18 * 1.45 + 24, TOP0 = 66, RIGHT = 409, COL0 = 40;
+const LH = 39.15, LINE = 27 * 1.2, AREA_TOP = 124, DOCK0 = 956 - (10 + 30 + 62 + 42), DOTS = 40;
+let HA, HQ = [], HC = [], QT = [], LM = {}, SR = [];
+
+function liveHTML(T, n, kw) {
+  if (n === 0) return `<span class="ldot"></span>${TAIL}`;
+  return `<div class="qt">${T.words.slice(0, n).join(' ')}${kw ? ' <span class="kw">' + KW.slice(0, kw).join(' ') + '</span>' : ''}</div>${TAIL}`;
+}
+function measureAll() {
+  HQ = []; HC = []; QT = []; LM = {};
+  HA = PE.map(es => es.map(e => e.offsetHeight));
+  // per sentence: top of its first line and bottom of its last line, in the paragraph's coordinates (for the scroll)
+  SR = PE.map(es => es.map(e => { const er = e.getBoundingClientRect(), sc = er.width / e.offsetWidth;
+    return [...e.children].map(sp => { const rs = [...sp.getClientRects()];
+      const l0 = Math.floor(((rs[0].top - er.top) / sc + 2) / LH), l1 = Math.floor(((rs[rs.length - 1].top - er.top) / sc + 2) / LH);
+      return { t: l0 * LH, b: l1 * LH + LINE }; }); }));
+  [0, 1].forEach(i => { HQ[i] = $('f' + i).offsetHeight; QT[i] = $('f' + i).querySelector('.qt').offsetHeight; HC[i] = $('c' + i).offsetHeight;
+    for (const id of ['h', 'f', 'g', 's', 'c']) { const e = $(id + i); e.style.left = (RIGHT - e.offsetWidth) + 'px'; } });
+  for (const T of TT) for (let n = 0; n <= T.words.length; n++) for (const kw of n === T.words.length ? [...Array(KW.length + 1).keys()] : [0]) {
+    meas.innerHTML = liveHTML(T, n, kw); LM[`${T.i}:${n}:${kw}`] = { w: meas.offsetWidth, h: meas.offsetHeight };
+  }
+  meas.innerHTML = '';
+  CUR.m = { HA, SR, HQ, HC, QT, LM };
+}
+const ROWH = 60;                             // 44 pt keys + 16 pt above the large line
+const dockTopAt = t => DOCK0 - ROWH * (win(t, T1.read, T1.end, ROW) + win(t, T2.read, T2.end, ROW));
+
+// live bubble: which turn, words, keyword words, when the last item appeared, appearance
+function liveAt(t) {
+  const T = t < T2.ls ? T1 : t < T2.end + 0.3 ? T2 : T1;
+  if (t >= T2.end + 0.3) return { T: T1, n: 0, kw: 0, at: T2.end + 0.3, op: ease((t - T2.end - 0.3) / 0.3), solid: 0 };
+  if (T === T1 && t >= T1.send + SOLID) return null;
+  if (T === T2 && t >= T2.send + SOLID) return null;
+  const op = T === T2 ? ease((t - T2.ls) / 0.3) : 1;
+  if (t >= T.send) return { T, n: T.words.length, kw: 0, at: T.send, op, solid: ease((t - T.send) / SOLID), prev: [T.words.length, KW.length] };
+  let n = 0, at = T.ls; T.wordT.forEach((x, j) => { if (t >= x) { n = j + 1; at = x; } });
+  let kw = 0; T.kwT.forEach((x, j) => { if (t >= x) { kw = j + 1; at = x; } });
+  return { T, n, kw, at, op, solid: 0, prev: kw > 0 ? [n, kw - 1] : [Math.max(0, n - 1), 0] };
+}
+function liveBox(t, lb) {
+  const L = liveAt(t);
+  const empty = LM['0:0:0'];
+  if (!L) return { L: null, top: lb - empty.h, h: empty.h };
+  const cur = LM[`${L.T.i}:${L.n}:${L.kw}`], pv = L.prev ? LM[`${L.T.i}:${L.prev[0]}:${L.prev[1]}`] : cur;
+  const h = lerp((pv || cur).h, cur.h, ease((t - L.at) / 0.2));
+  return { L, cur, top: lb - h, h };
+}
+
+// paragraph carousel (caption-paragraph build) for turn T at time t in an area of height A
+// gT: top margin of the middle paragraph, at least the fade band's bottom, so the sentence being read stays below it
+function settled(T, Pc, A, gT, k) {
+  const H = HA[T.i], n = H.length, y = [], m = [], op = [];
+  for (let i = 0; i < n; i++) { y[i] = i < Pc ? -2 * A : 2 * A; m[i] = 0; op[i] = 0; }
+  const vis = A - gT - GAPTOP;
+  if (H[Pc] > vis) {                         // long paragraph: smallest scroll keeping the sentence, one line of margin, in view
+    const r = SR[T.i][Pc][k]; let s = Math.max(0, r.b + LINE - vis);
+    s = Math.min(s, Math.max(0, r.t - LINE)); s = Math.min(Math.max(0, s), H[Pc] - vis);
+    y[Pc] = gT - s;
+  } else y[Pc] = Math.max(gT, (A - H[Pc]) / 2);
+  m[Pc] = 1; op[Pc] = 1;
+  if (Pc - 1 >= 0) { y[Pc - 1] = y[Pc] - PGAP - H[Pc - 1] * K; op[Pc - 1] = 1; }
+  if (Pc - 2 >= 0) { y[Pc - 2] = y[Pc - 1] - PGAP - H[Pc - 2] * K; op[Pc - 2] = 1; }
+  if (Pc - 3 >= 0) { y[Pc - 3] = y[Pc - 2] - PGAP - H[Pc - 3] * K; op[Pc - 3] = 1; }
+  if (Pc + 1 < n) { y[Pc + 1] = y[Pc] + H[Pc] + PGAP; op[Pc + 1] = 1; }
+  if (Pc + 2 < n) y[Pc + 2] = y[Pc + 1] + H[Pc + 1] * K + PGAP;
+  return { y, m, op };
+}
+function floatState(t) {
+  let bottom = null, fl = 0;
+  [0, 1].forEach(i => { const fT = FLOAT[i], uT = UNSTICK[i];
+    if (fT == null || t < fT || t >= uT + XU) return;
+    const cE = ease((t - fT) / COLLAPSE), u = ease((t - uT) / XU);
+    bottom = TOP0 + lerp(HQ[i], HC[i], cE); fl = Math.max(fl, cE * (1 - u)); });
+  return { bottom, fl, bandTop: lerp(TOP0 + 44, bottom ?? TOP0 + 44, fl) + 8 };
+}
+function carousel(T, t, A) {
+  let ks = 0; T.S.forEach((s, i) => { if (t >= s.start) ks = i; });
+  const gT = Math.max(GAPTOP, floatState(t).bandTop + BANDV - AREA_TOP);
+  const Pc = T.S[ks].p; let st = settled(T, Pc, A, gT, T.S[ks].k);
+  if (Pc >= 1) { const p = ease((t - T.S[T.FIRST[Pc]].start) / MOVE);
+    if (p < 1) { const f = settled(T, Pc - 1, A, gT, T.ans[Pc - 1].length - 1); st = { y: st.y.map((v, i) => lerp(f.y[i], v, p)), m: st.m.map((v, i) => lerp(f.m[i], v, p)), op: st.op.map((v, i) => lerp(f.op[i], v, p)) }; } }
+  // the answer rises in from under the sent question (entry), so the question is pushed up from where it was sent
+  const A0 = (DOCK0 - 33) - AREA_TOP, y0r = settled(T, 0, A0, Math.max(GAPTOP, TOP0 + 52 + BANDV - AREA_TOP), 0).y[0];
+  const D = (DOCK0 - 14 - DOTS) - (AREA_TOP + y0r - QGAP - TAGH);
+  const entry = (1 - ease((t - T.read) / MOVE)) * D;
+  return { ks, Pc, y: st.y.map(v => AREA_TOP + v + entry), m: st.m, op: st.op };
+}
+// A3: 1 = the big avatar above the live bubble, 0 = small in the dock status line (0.5 s matched move each way)
+function bigA3(t) {
+  for (const T of TT) {
+    if (t >= T.read && t < T.end) return 1 - ease((t - T.read) / 0.5);
+    if (t >= T.end && t < T.end + 0.5) return ease((t - T.end) / 0.5);
+  }
+  return 1;
+}
+const stackUp = (hs, bottom, gap) => { const y = []; let b = bottom; for (let i = hs.length - 1; i >= 0; i--) { y[i] = b - hs[i]; b = y[i] - gap; } return y; };
+
+// the chat column at time t: screen y of every paragraph (scale, opacity, ink) and of each question bubble.
+// History runs are stacked upward from a bottom edge; real elements and history-only copies (h0, h1, a0h, a1h) fill
+// the same slots, so swapping them at a segment boundary does not move anything.
+function column(t) {
+  const dt = dockTopAt(t), lb = dt - 14, A = (dt - 33) - AREA_TOP;
+  const lv = liveBox(t, lb);
+  const out = { dt, lb, lv, par: [[], []], parH: [[], []], q: [null, null], qh: [null, null], dots: null, tag: { r: [null, null], h: [null, null] }, big: bigA3(t), anchor: null };
+  const slot = OPT === 'A3' ? (96 + QGAP) * out.big : 0;
+  const Q = id => ({ q: id }), Ap = (set, ti) => [...(TAGH ? [{ tag: 1, set, ti, h: TAGH }] : []), ...HA[ti].map((h, p) => ({ set, ti, p, h: h * K }))];
+  const stack = (items, bottom) => {
+    let b = bottom;
+    for (let k = items.length - 1; k >= 0; k--) {
+      const it = items[k];
+      if (it.q) { const ti = +it.q[1], y = b - HQ[ti]; if (it.q[0] === 'h') out.qh[ti] = y; else out.q[ti] = y; b = y - QGAP; }
+      else if (it.tag) { const y = b - it.h; out.tag[it.set][it.ti] = y; b = y - (k > 0 && items[k - 1].q ? QGAP : HGAP); }
+      else { const y = b - it.h; (it.set === 'h' ? out.parH : out.par)[it.ti][it.p] = { y, s: K, op: 1, ink: 0 };
+        b = y - (k > 0 && items[k - 1].tag ? 0 : k > 0 && items[k - 1].q ? QGAP : HGAP); }
+    }
+  };
+  // slots, oldest first. Turn 1 (S1-S3): [Q2''', A2''', Q1'', A1'', Q2', A2'] = h1 a1h h0 a0h f1 a1
+  // from the end of answer 1 on: [Q1'', A1'', Q2', A2', Q1, A1] = h0 a0h h1 a1h f0 a0, then Q2 and A2 below
+  const OLD_T1 = [Q('h1'), ...Ap('h', 1), Q('h0'), ...Ap('h', 0), Q('f1'), ...Ap('r', 1)];
+  const OLD_E1 = [Q('h0'), ...Ap('h', 0), Q('h1'), ...Ap('h', 1)];
+  const OLD_T2 = [...OLD_E1, Q('f0'), ...Ap('r', 0)];
+  const answerOf = T => {                   // reading (or its end): carousel, the question attached above its first paragraph
+    const c = carousel(T, Math.min(t, T.end), A);
+    let ys = c.y, ms = c.m, ops = c.op, endE = ease((t - T.end) / MOVE);
+    if (t >= T.end) {                        // one eased move into the bottom-anchored column above the new live bubble
+      const hy = stackUp(HA[T.i].map(h => h * K), (lv.L ? lv.top : lb - LM['0:0:0'].h) - QGAP - slot, HGAP);
+      ys = ys.map((v, p) => lerp(v, hy[p], endE)); ms = ms.map(v => lerp(v, 0, endE)); ops = ops.map(v => lerp(v, 1, endE));
+    }
+    const appear = ease((t - T.read) / 0.3);
+    ys.forEach((y, p) => out.par[T.i][p] = { y, s: K + (1 - K) * ms[p], op: ops[p] * appear, ink: ms[p] * (1 - endE), ks: c.ks, P: p });
+    if (TAGH) out.tag.r[T.i] = ys[0] - TAGH;
+    out.q[T.i] = ys[0] - TAGH - QGAP - HQ[T.i];
+    out.anchor = t >= T.end ? (lv.L ? lv.top : lb - LM['0:0:0'].h) - QGAP : out.q[T.i] - QGAP;
+    out.Pc = c.Pc; out.ks = c.ks; out.T = T;
+    return out.q[T.i] - QGAP;
+  };
+  const sentAt = T => {                      // after 질문 끝: solid where it is, then lifted by the thinking dots
+    const bottom = lb - DOTS * ease((t - T.send - SOLID) / 0.3);
+    out.q[T.i] = bottom - HQ[T.i]; out.dots = bottom + 16; out.anchor = out.q[T.i] - QGAP;
+    return out.q[T.i] - QGAP - slot;
+  };
+  if (t < T1.send + SOLID) { out.anchor = lv.top - QGAP; stack(OLD_T1, lv.top - QGAP - slot); }
+  else if (t < T1.read) stack(OLD_T1, sentAt(T1));
+  else if (t < T1.end) { stack(OLD_T1, answerOf(T1) - slot); if (t < T1.read + 0.3) out.dots = out.q[0] + HQ[0] + 16; }
+  else if (t < T2.send + SOLID) stack(OLD_E1, answerOf(T1));
+  else if (t < T2.read) stack(OLD_T2, sentAt(T2));
+  else { stack(OLD_T2, answerOf(T2) - (t < T2.end ? slot : 0)); if (t < T2.read + 0.3) out.dots = out.q[1] + HQ[1] + 16; }
+  return out;
+}
+
+// sticky: first moment the current question's flow copy reaches the top line, and the moment the column brought back
+// down after its answer ends lets it go again
+function findFloats() {
+  FLOAT[0] = FLOAT[1] = null; UNSTICK[0] = UNSTICK[1] = Infinity;
+  for (const [T, until] of [[T1, T2.send], [T2, LOOP]]) {
+    for (let t = T.send + SOLID; t < until; t += 0.01) { const c = column(t); if (c.q[T.i] != null && c.q[T.i] <= TOP0) { FLOAT[T.i] = t; break; } }
+    if (FLOAT[T.i] == null) continue;
+    for (let t = Math.max(FLOAT[T.i], T.end); t < until; t += 0.01) { const c = column(t); if (c.q[T.i] > TOP0) { UNSTICK[T.i] = t; break; } }
+  }
+}
+
+const place = (e, y, s, o) => { e.style.transform = `translate(0px, ${y - COL0}px) scale(${s})`; e.style.opacity = o; };
+function render(t) {
+  const c = column(t), dt = c.dt;
+  const read = TT.find(T => t >= T.read && t < T.end);
+  const r = win(t, T1.read, T1.end, 0.3) + win(t, T2.read, T2.end, 0.3);
+  // floating copies (stuck from FLOAT to UNSTICK), the current question above the column, history inside it
+  let floatBottom = null, floatness = 0;
+  [0, 1].forEach(i => {
+    const T = TT[i], fT = FLOAT[i], uT = UNSTICK[i];
+    const on = fT != null && t >= fT && t < uT + XU;
+    const cE = on ? ease((t - fT) / COLLAPSE) : 0, u = on ? ease((t - uT) / XU) : 0;
+    // ONE floating element: at the stick moment it collapses in place (lines 3+ clipped inside, 더 보기 grows in);
+    // when it un-sticks it rides down with the column and re-expands, then hands over to the identical flow copy
+    const ce = cE * (1 - u), e = $('s' + i), qt = e.querySelector('.qt'), mo = e.querySelector('.more');
+    e.style.top = (t >= uT && c.q[i] != null ? Math.max(TOP0, c.q[i]) : TOP0) + 'px'; e.style.opacity = on ? 1 : 0;
+    qt.style.maxHeight = lerp(QT[i], 2 * 26.1, ce) + 'px'; qt.style.overflow = 'hidden'; qt.classList.toggle('clamp', ce > 0.999);
+    mo.style.height = 17 * ce + 'px'; mo.style.marginTop = 3 * ce + 'px'; mo.style.opacity = ce; mo.style.overflow = 'hidden';
+    $('c' + i).style.opacity = 0;                    // measuring copy only
+    if (on) { floatBottom = TOP0 + lerp(HQ[i], HC[i], cE); floatness = Math.max(floatness, cE * (1 - u)); }
+    const f = $('f' + i), g = $('g' + i), y = c.q[i];
+    const unmasked = y != null && t >= T.send + SOLID && t < Math.min(fT ?? Infinity, T.end);
+    const stuck = fT != null && t >= fT && t < uT;
+    const fo = y == null || unmasked || stuck ? 0 : (fT != null && t < uT + XU ? 0 : 1);
+    f.style.top = ((y ?? 0) - COL0) + 'px'; f.style.opacity = fo;
+    g.style.top = (y ?? 0) + 'px'; g.style.opacity = unmasked ? 1 : 0;
+    const h = $('h' + i), yh = c.qh[i];
+    h.style.top = ((yh ?? 0) - COL0) + 'px'; h.style.opacity = yh == null ? 0 : 1;
+  });
+  // column mask
+  const colH = dt - COL0;
+  col.style.height = colH + 'px';
+  // top: transparent at the content top (under the gear line, or under the floating question), opaque BAND pt lower, eased
+  const top0 = lerp(TOP0 + 44, floatBottom ?? (TOP0 + 44), floatness) + 8 - COL0;
+  const areaB = (dt - 33) - COL0, fadeEnd = lerp(colH, areaB, clamp01(r));
+  const stops = [`rgba(0,0,0,0) ${top0.toFixed(1)}px`];
+  for (let j = 1; j <= 10; j++) stops.push(`rgba(0,0,0,${ease(j / 10).toFixed(3)}) ${(top0 + BANDV * j / 10).toFixed(1)}px`);
+  const mask = `linear-gradient(to bottom, rgba(0,0,0,0) 0, ${stops.join(', ')}, #000 ${fadeEnd - 24 * clamp01(r)}px, transparent ${fadeEnd}px)`;
+  col.style.webkitMaskImage = mask; col.style.maskImage = mask;
+  // round 4: voice avatar
+  const sets = [['a0', c.par[0], c.tag.r[0]], ['a1', c.par[1], c.tag.r[1]], ['a0h', c.parH[0], c.tag.h[0]], ['a1h', c.parH[1], c.tag.h[1]]];
+  if (OPT === 'A1') for (const [k, pp, _] of sets) {
+    const e = $('av-' + k), q = pp[0];
+    if (!q) { e.style.opacity = 0; continue; }
+    e.style.top = (q.y - COL0 + (LH * q.s - 32) / 2) + 'px'; e.style.opacity = q.op;
+  }
+  if (OPT === 'A4') for (const [k, pp, ty] of sets) {
+    const e = $('tg-' + k), q = pp[0];
+    if (!q || ty == null) { e.style.opacity = 0; continue; }
+    e.style.top = (ty - COL0) + 'px'; e.style.opacity = q.op;
+  }
+  {
+    const level = read && !(PAUSED && r > 0.5) ? 0.5 - 0.5 * Math.cos(2 * Math.PI * t / 0.55) * (0.6 + 0.4 * Math.sin(2 * Math.PI * t / 1.7)) : 0;
+    const ring = `0 0 0 ${(2 + 2.5 * level).toFixed(2)}px ${VCOLOR}, 0 0 0 ${(2 + 7 * level).toFixed(2)}px rgba(246,90,65,${(0.25 * level).toFixed(3)})`;
+    if (OPT === 'A2') $('sav').style.boxShadow = ring;
+    if (OPT === 'A3') {
+      const b = c.big, e = $('bigav'), size = lerp(28, 96, b);
+      const think = TT.find(T => t >= T.send && t < T.read);
+      const breathe = think ? 1 + 0.035 * Math.sin(2 * Math.PI * (t - think.send) / 2.2) : 1;
+      const x = lerp(20, 220 - 48, b), y = lerp(dt + 10 - 4, (c.anchor ?? (c.lv.top - QGAP)) - 96, b);
+      const s2 = size / 96 * breathe;
+      e.style.transform = `translate(${(x + (size - size * breathe) / 2).toFixed(2)}px, ${(y + (size - size * breathe) / 2).toFixed(2)}px) scale(${s2.toFixed(4)})`;
+      e.style.boxShadow = b < 0.01 ? ring.replace(/(\d+\.\d+)px/g, m => (parseFloat(m) * 96 / 28).toFixed(2) + 'px') : `0 0 0 ${(3 * 96 / size).toFixed(2)}px ${VCOLOR}`;
+      e.style.opacity = 1;
+      if (MARK) { e.style.outlineWidth = (2 * 96 / size) + 'px'; e.style.outlineOffset = (7 * 96 / size) + 'px'; }   // the element is scaled
+      $('st-listen').querySelector('.dot').style.visibility = 'visible';
+    }
+  }
+  // paragraphs
+  [0, 1].forEach(i => PE[i].forEach((e, p) => {
+    const q = c.par[i][p];
+    if (!q) { e.style.opacity = 0; return; }
+    place(e, q.y, q.s, q.op);
+    const T = TT[i];
+    [...e.children].forEach((sp, j) => {
+      let ink = RGB.faint;
+      if (q.ink > 0) {
+        const si = T.FIRST[p] + j, ks = q.ks, sw = ease((t - T.S[ks].start) / 0.3);
+        const base = si === ks ? sw : (si === ks - 1 && T.S[si].p === p ? 1 - sw : 0);
+        ink = mix(RGB.faint, mix(RGB.muted, RGB.fg, base), q.ink);
+      }
+      sp.style.color = css(ink);
+    });
+  }));
+  PEH.forEach((es, i) => es.forEach((e, p) => { const q = c.parH[i][p]; if (!q) { e.style.opacity = 0; return; } place(e, q.y, q.s, 1); e.style.color = TOK.faint; }));
+  const td = $('tdots');
+  td.style.top = ((c.dots ?? 0) - COL0) + 'px'; td.style.left = '24px';
+  td.style.opacity = win(t, T1.send + 0.5, T1.read, 0.3) + win(t, T2.send + 0.5, T2.read, 0.3);
+  // live bubble
+  const lv = c.lv;
+  if (lv.L) {
+    const L = lv.L, key2 = `${L.T.i}:${L.n}:${L.kw}`;
+    if (live.dataset.k !== key2) { live.innerHTML = liveHTML(L.T, L.n, L.kw); live.dataset.k = key2; }
+    const a = lerp(0.12, DARK ? 0.22 : 0.28, L.solid);
+    live.style.background = `rgba(255,186,20,${a})`; live.querySelector('.tail').style.fill = `rgba(255,186,20,${a})`;
+    live.style.border = `1.5px dashed rgba(255,186,20,${0.75 * (1 - L.solid)})`;
+    live.style.width = lv.cur.w + 'px'; live.style.height = lv.h + 'px';
+    live.style.left = (RIGHT - lv.cur.w) + 'px'; live.style.top = lv.top + 'px'; live.style.opacity = L.op;
+  } else live.style.opacity = 0;
+  // dock
+  const k = win(t, T1.read, T1.end, ROW) + win(t, T2.read, T2.end, ROW);
+  $('handle').style.top = (dt - 29) + 'px'; $('handle').style.opacity = r;
+  $('dline').style.top = dt + 'px';
+  const wT = win(t, T1.send, T1.read, XF) + win(t, T2.send, T2.read, XF), wR = win(t, T1.read, T1.end, XF) + win(t, T2.read, T2.end, XF);
+  const wL = clamp01(1 - wT - wR);
+  for (const [id, w] of [['st-listen', wL], ['st-think', wT], ['st-read', wR]]) { const e = $(id); e.style.top = (dt + 10) + 'px'; e.style.opacity = w; }
+  const pz = PAUSED && wR > 0.5;
+  for (const [id, w] of [['b-send', wL], ['b-cancel', wT], ['b-pause', pz ? 0 : wR], ['b-resume', pz ? wR : 0]]) $(id).style.opacity = w;
+  $('st-rl').textContent = pz ? 'Paused' : 'Answering'; $('bars').classList.toggle('still', pz);
+  [...$('bars').children].forEach((b, i) => {
+    const s = read && !pz ? 0.32 + 0.68 * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t / 1.1 - i * 0.2))) : [0.4, 0.75, 1, 0.55, 0.8][i];
+    b.style.transform = `scaleY(${s})`;
+  });
+  const RT = read || (t >= T2.end ? T2 : T1);       // C2 (owner's pick): 답하는 중 · n/m 문단
+  let ks = 0; RT.S.forEach((s, i) => { if (t >= s.start) ks = i; });
+  $('c2').textContent = ` · paragraph ${RT.S[ks].p + 1}/${RT.ans.length}`;
+  const mk = $('mark'); mk.style.opacity = 0;   // round 4 marks the avatar area (.avm), not the dock
+  mk.style.left = '6px'; mk.style.width = '428px'; mk.style.top = (dt - 4) + 'px'; mk.style.height = (948 - dt) + 'px';
+  const kk = $('keys'); kk.style.top = (dt + 40) + 'px'; kk.style.opacity = k; kk.style.transform = `translateY(${(1 - k) * 18}px)`;
+  const ck = $('clock'); if (ck) ck.textContent = `${t.toFixed(1)} / ${LOOP.toFixed(1)} s`;
+}
+
+// ---------- single-syllable line check ----------
+function fit390() {
+  const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:-2000px;top:0;width:390px';
+  const out = {};
+  for (const rv of ['R1', 'R2']) {
+    box.innerHTML = `<div class="keys" style="position:relative;left:0;width:350px">${key('k-home', BACKEND, 'From start')}${REW[rv]}${key('k-end', `${XMARK(2.6)}<span>End answer</span>`, 'End answer')}</div>`;
+    document.body.appendChild(box);
+    const ks = [...box.querySelectorAll('.kb')]; ks.forEach(k => k.style.flex = 'none');   // natural (unstretched) widths
+    out[rv] = { rowNeed: ks.reduce((a, k) => a + k.scrollWidth, 0) + 6 * (ks.length - 1), rowHave: 350, clipped: ks.filter(k => k.scrollWidth > k.clientWidth + 0.5).length };
+    box.remove();
+  }
+  const W = 390 - 40 - 10, wl = Math.round(W * 0.4), wr = W - wl;
+  box.innerHTML = `<div class="endbig" style="position:relative;left:0;top:0;width:${wl}px">${PHONE_DOWN}<span>End chat</span></div>` +
+    ['Send', 'Cancel', 'Pause', 'Resume'].map(l => `<div class="big" style="position:relative;left:0;top:0;width:${wr}px">${PLAY}<span>${l}</span></div>`).join('');
+  document.body.appendChild(box);
+  out.buttons = [...box.children].map(b => { const sp = b.querySelector('span'), sv = b.querySelector('svg');
+    return { label: sp.textContent, need: Math.round(sv.getBoundingClientRect().width + 10 + sp.getBoundingClientRect().width), have: Math.round(b.clientWidth), oneLine: sp.getBoundingClientRect().height < 30 }; });
+  box.remove();
+  // A2/A3 status line at its longest (하린 · 답하는 중 · 4/4 문단), 390 pt screen: 350 pt available
+  box.innerHTML = `<div class="status" style="position:relative;left:0;width:max-content"><span class="sav"></span><span><b>${VNAME}</b> · <b>Answering</b> · paragraph 4/4</span></div>`;
+  document.body.appendChild(box); out.status = { need: Math.round(box.firstChild.getBoundingClientRect().width), have: 350 }; box.remove();
+  return out;
+}
+
+function orphanLines(all) {
+  const out = [];
+  for (const el of document.querySelectorAll('.pl, .bub.qf .qt, #live .qt')) {
+    if (!all && +getComputedStyle(el.closest('.pl, .bub')).opacity === 0) continue;
+    const box = el.getBoundingClientRect(), lines = new Map();
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) for (let i = 0; i < n.data.length; i++) {
+      if (!/[가-힣]/.test(n.data[i])) continue;
+      const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1);
+      const rr = rg.getClientRects()[0]; if (!rr || rr.bottom > box.bottom + 1) continue;
+      const kk = Math.round(rr.top / 3); lines.set(kk, (lines.get(kk) || '') + n.data[i]);
+    }
+    for (const [, s] of lines) if (s.length === 1) out.push(`${el.className}: "${s}" in ${el.textContent.slice(0, 20)}`);
+  }
+  return out;
+}
+
+
+// ---------- clock ----------
+let t = P.get('t') != null ? +P.get('t') : 0, playing = !STILL, speed = 1, last = null;
+function frame(now) {
+  if (last != null && playing) t = (t + (now - last) / 1000 * speed) % LOOP;
+  last = now; renderAll(t); requestAnimationFrame(frame);
+}
+const renderAll = t => { INST.forEach(inst => { bind(inst); render(t); });
+  const ck = document.getElementById('clock'); if (ck) ck.textContent = `${t.toFixed(1)} / ${LOOP.toFixed(1)} s`; };
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  INST.forEach(inst => { bind(inst); measureAll(); });
+  INST.forEach(inst => { bind(inst); findFloats(); });
+  const FIT = fit390();
+  renderAll(t);
+  const mom = (T, si, f) => T.S[si].start + f * T.S[si].dur;
+  window.TURN = { ready: true, LOOP, FLOAT: INST[0].FLOAT, bubble: { size: 18, lineHeight: 26.1 }, T1: { send: T1.send, read: T1.read, end: T1.end }, T2: { send: T2.send, read: T2.read, end: T2.end },
+    UNSTICK: INST[0].UNSTICK, e3: { before: T1.end - 0.3, mid: (INST[0].UNSTICK[0] + T1.end + MOVE) / 2,   // mid-way between un-sticking and the end of the move
+          after: T1.end + 1.1 },
+    moments: { sent: T1.send + 0.9, pushed: T1.read + 1.4, floating: T1.S[5].start + 0.35, next: T2.send + 0.2, short: mom(T2, 1, 0.5), listen_history: 2.5 },   // floating: mid-way through the paragraph 3 -> 4 move, paragraph 3 rising into the top gradient
+    fit: FIT, f3: { reading: Math.max(T1.S[3].start + 0.6, INST[0].FLOAT[0] + COLLAPSE + 0.3),   // settled: after the stick collapse
+           listening: 2.5, thinking: T1.send + 0.9 },
+    orphans: orphanLines(), orphansAll: orphanLines(true), f4: { reading: T1.read + 1.4, listening: 2.5 },
+    orphans: orphanLines() };
+  if (EMBED) {
+    const fit = () => { const s = Math.min((innerWidth - 26) / 390, (innerHeight - 26) / 844); document.getElementById('fitbox').style.transform = `scale(${s})`; };
+    fit(); addEventListener('resize', fit);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { renderAll(window.TURN.moments.floating); }
+    else { playing = true; requestAnimationFrame(frame); }
+  } else if (!STILL) {
+    const pb = document.getElementById('play'), sl = document.getElementById('slow');
+    pb.onclick = () => { playing = !playing; pb.textContent = playing ? 'Pause' : 'Play'; };
+    document.getElementById('restart').onclick = () => { t = 0; };
+    const pzb = document.getElementById('pz');
+    pzb.onclick = () => { PAUSED = !PAUSED; pzb.classList.toggle('on', PAUSED);
+      if (PAUSED) { const T = TT.find(T => t >= T.read && t < T.end - 1) ? null : T1; if (T) t = T.S[3].start + 0.6; playing = false; pb.textContent = 'Play'; }
+      else { playing = true; pb.textContent = 'Pause'; } renderAll(t); };
+    sl.onclick = () => { speed = speed === 1 ? 0.5 : 1; sl.classList.toggle('on', speed === 0.5); };
+    requestAnimationFrame(frame);
+  }
+});
+})();
+</script>
+</body>
+</html>
