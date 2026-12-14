@@ -11,35 +11,38 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffba14'/%3E%3Cpath d='M 4 50 C 14 36, 24 36, 32 50 S 52 64, 62 50 S 82 38, 96 48' fill='none' stroke='%231f1a10' stroke-width='7.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #fbf8f1; --fg: #17140d; --muted: #6b6457; --line: #e6dfcf; --card: #ffffff;
-    --gold: #ffba14; --ongold: #1f1a10; --ink: #9a6f06; --glow: rgba(255,186,20,.30);
-    --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --bg: #ffffff; --fg: #0b0b0c; --muted: #6e6e73; --line: #e8e8eb; --card: #f4f4f6;
+    --gold: #ffba14; --ongold: #1f1a10; --glow: rgba(255,186,20,.28);
+    --invbg: #0b0b0c; --invfg: #f5f5f7; --invmuted: #a1a1a6;
+    --display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
     --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0e0f11; --fg: #ececee; --muted: #9a978f; --line: #2a2b2f; --card: #18191c; --ink: #ffba14; --glow: rgba(255,186,20,.16); }
+    :root { --bg: #000000; --fg: #f5f5f7; --muted: #8e8e93; --line: #26262a; --card: #141416; --glow: rgba(255,186,20,.16);
+      --invbg: #f5f5f7; --invfg: #0b0b0c; --invmuted: #55555a; }
   }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
 
-  .top { max-width: 1120px; margin: 0 auto; padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.2px; text-decoration: none; }
+  .top { max-width: 1160px; margin: 0 auto; padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.4px; text-decoration: none; }
   .brand svg { width: 32px; height: 32px; border-radius: 8px; }
   .by { font-size: 14px; color: var(--muted); text-decoration: none; }
   .by:hover { color: var(--fg); }
 
-  .hero { max-width: 1120px; margin: 0 auto; padding: 4px 28px 56px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .3px; color: var(--ink); text-transform: uppercase; margin-bottom: 18px; }
+  .hero { max-width: 1160px; margin: 0 auto; padding: 4px 28px 64px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 20px; }
   .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: block; }
-  h1 { font-family: var(--display); font-weight: 650; font-size: clamp(44px, 6.4vw, 80px); line-height: 1.02; letter-spacing: -1.5px; margin-bottom: 24px; font-variation-settings: "opsz" 144; }
-  h1 em { font-style: italic; font-weight: 500; color: var(--ink); }
-  .lede { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 31em; margin-bottom: 30px; }
-  .lede q { color: var(--fg); font-weight: 600; quotes: "\201C" "\201D"; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(48px, 5.6vw, 78px); line-height: 1; letter-spacing: -.035em; margin-bottom: 26px; }
+  h1 .dim { color: var(--muted); }
+  h1 span.l { white-space: nowrap; }
+  .lede { font-size: 21px; line-height: 1.45; color: var(--muted); max-width: 26em; margin-bottom: 32px; }
+  .lede b { color: var(--fg); font-weight: 600; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .pill { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; }
   .pill.solid { background: var(--gold); color: var(--ongold); }
@@ -50,27 +53,36 @@
   .stage::before { content: ""; position: absolute; inset: 8% 4% 6%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); filter: blur(10px); }
   .stage iframe { position: relative; display: block; height: min(740px, calc(100svh - 150px)); min-height: 540px; width: auto; max-width: 100%; aspect-ratio: 390 / 844; border: 0; background: transparent; filter: drop-shadow(0 22px 34px rgba(0,0,0,.22)); }
 
-  .band { border-top: 1px solid var(--line); }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 72px 28px; }
-  h2 { font-family: var(--display); font-weight: 650; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.8px; margin-bottom: 14px; }
-  .sub { color: var(--muted); font-size: 18px; max-width: 40em; margin-bottom: 40px; }
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
-  .step { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px 24px 28px; }
-  .step .n { font-family: var(--display); font-size: 40px; line-height: 1; color: var(--ink); margin-bottom: 14px; }
-  .step h3 { font-size: 19px; letter-spacing: -.2px; margin-bottom: 8px; }
-  .step p { color: var(--muted); font-size: 16px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 96px 28px; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.03em; margin-bottom: 48px; }
 
-  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
-  .feature { padding: 22px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
-  .feature svg { width: 26px; height: 26px; color: var(--ink); margin-top: 2px; }
-  .feature h3 { font-size: 18px; margin-bottom: 4px; letter-spacing: -.2px; }
-  .feature p { color: var(--muted); font-size: 16px; }
+  /* how it works: three big statements */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .step .n { font-family: var(--display); font-weight: 800; font-size: 20px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--ongold); display: grid; place-items: center; margin-bottom: 22px; }
+  .step h3 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.05; letter-spacing: -.03em; margin-bottom: 10px; }
+  .step p { color: var(--muted); font-size: 17px; }
 
-  .note { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 34px 34px; }
-  .note h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 8px; }
-  .note p { color: var(--muted); font-size: 17px; max-width: 36em; }
+  /* features: bento grid, one bold claim per tile */
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tile { background: var(--card); border-radius: 28px; padding: 30px 30px 32px; min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .tile.wide { grid-column: span 2; }
+  .tile.gold { background: var(--gold); color: var(--ongold); }
+  .tile.inv { background: var(--invbg); color: var(--invfg); }
+  .tile svg.ic { width: 30px; height: 30px; }
+  .tile h3 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 2.8vw, 38px); line-height: 1; letter-spacing: -.035em; margin-bottom: 8px; }
+  .tile p { font-size: 17px; color: var(--muted); }
+  .tile.gold p { color: rgba(31,26,16,.72); }
+  .tile.inv p { color: var(--invmuted); }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chips span { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; padding: 10px 18px; border-radius: 999px; background: rgba(31,26,16,.1); }
+  .langs { display: flex; gap: 10px; }
+  .langs span { font-weight: 700; font-size: 16px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); }
 
-  footer { max-width: 1120px; margin: 0 auto; padding: 28px 28px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
+  .closing { text-align: center; padding: 104px 28px 96px; max-width: 1160px; margin: 0 auto; }
+  .closing h2 { margin-bottom: 14px; }
+  .closing p { color: var(--muted); font-size: 19px; margin-bottom: 30px; }
+
+  footer { max-width: 1160px; margin: 0 auto; padding: 28px 28px 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
   footer a { text-decoration: none; }
   footer a:hover { color: var(--fg); }
 
@@ -81,10 +93,13 @@
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; padding-top: 8px; gap: 28px; }
-    .lede { font-size: 18px; }
-    .steps { grid-template-columns: 1fr; }
-    .features { grid-template-columns: 1fr; }
-    .note { grid-template-columns: 1fr; }
+    .lede { font-size: 19px; }
+    .wrap { padding: 72px 22px; }
+    h2 { margin-bottom: 36px; }
+    .steps { grid-template-columns: 1fr; gap: 36px; }
+    .bento { grid-template-columns: 1fr; }
+    .tile.wide { grid-column: auto; }
+    .tile { min-height: 0; }
     .stage iframe { width: min(340px, 100%); height: auto; min-height: 0; }
   }
 
@@ -119,8 +134,8 @@
   <section class="hero">
     <div>
       <p class="eyebrow rise d1"><i></i>Coming to iPhone</p>
-      <h1 class="rise d2">Ask out loud.<br><em>Take your time.</em></h1>
-      <p class="lede rise d3">Longtalk is a voice app for thinking out loud. Speak a long question, pause as often as you like, and say <q>that's my question</q> when you're done. Then listen to a full answer, read aloud, while the words follow along on screen.</p>
+      <h1 class="rise d2"><span class="l">Ask out loud.</span><br><span class="l dim">Take your time.</span></h1>
+      <p class="lede rise d3">Speak a long question at your own pace. <b>Hear the whole answer, read aloud.</b></p>
       <div class="cta rise d4">
         <a class="pill solid" href="mailto:longtalk@cqandcompany.com?subject=Longtalk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
@@ -135,66 +150,62 @@
     </div>
   </section>
 
-  <section class="band" id="how">
+  <section id="how">
     <div class="wrap">
-      <h2>A conversation that waits for you</h2>
-      <p class="sub">Most voice assistants answer the moment you pause. Longtalk lets you finish the whole thought first.</p>
+      <h2>It waits until you're done.</h2>
       <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Speak at your own pace</h3><p>Think out loud, stop, start again. Your words fill a bubble on screen, and pauses never cut you off.</p></div>
-        <div class="step"><div class="n">2</div><h3>Say when you're done</h3><p>End your turn by saying "that's my question", or tap Send. Nothing goes out before that.</p></div>
-        <div class="step"><div class="n">3</div><h3>Listen to the full answer</h3><p>The answer is read aloud from start to finish, and the sentence being read is highlighted as it goes.</p></div>
+        <div class="step"><div class="n">1</div><h3>Talk as long as you like.</h3><p>Pause, think, start again. Nothing cuts you off.</p></div>
+        <div class="step"><div class="n">2</div><h3>Say &ldquo;that's my question.&rdquo;</h3><p>Or tap Send. Nothing goes out before that.</p></div>
+        <div class="step"><div class="n">3</div><h3>Hear the whole answer.</h3><p>Read aloud start to finish, with the text following along.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band">
+  <section>
     <div class="wrap">
-      <h2>Made for listening</h2>
-      <p class="sub">Use it on a walk, in the kitchen, or with your phone in your pocket.</p>
-      <div class="features">
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5 A8 8 0 1 1 4.6 9"/><path d="M10 1.8 L7.2 4.6 L10.2 6.9"/></svg>
-          <div><h3>Pause and rewind</h3><p>Pause any time, jump back 10, 30 or 60 seconds, or hear the answer from the start.</p></div>
+      <h2>Made for listening.</h2>
+      <div class="bento">
+        <div class="tile wide gold">
+          <div class="chips"><span>&minus;10s</span><span>&minus;30s</span><span>&minus;60s</span></div>
+          <div><h3>Rewind anytime.</h3><p>Pause, jump back, or hear it from the start.</p></div>
         </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4.5 20c1.6-3.3 4.4-5 7.5-5s5.9 1.7 7.5 5"/></svg>
-          <div><h3>Choose a voice</h3><p>Pick from a range of voices to read your answers. The one you choose appears by name above each answer.</p></div>
+        <div class="tile">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4.5 20c1.6-3.3 4.4-5 7.5-5s5.9 1.7 7.5 5"/></svg>
+          <div><h3>Pick a voice.</h3><p>Choose who reads your answers.</p></div>
         </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
-          <div><h3>Works with the screen off</h3><p>Keep talking with the phone locked. Short sounds tell you when Longtalk is listening, thinking and answering.</p></div>
+        <div class="tile inv">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+          <div><h3>Screen off.</h3><p>Keep talking with your phone in your pocket.</p></div>
         </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-          <div><h3>Current answers, remembered context</h3><p>Answers can draw on a web search, and Longtalk remembers useful facts from earlier conversations.</p></div>
+        <div class="tile">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          <div><h3>Up to date.</h3><p>Answers can search the web.</p></div>
         </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 6v5.6c0 4.6 3.1 8.3 7.5 9.6 4.4-1.3 7.5-5 7.5-9.6V6z"/></svg>
-          <div><h3>Text, not your voice</h3><p>Speech is turned into text on your iPhone where the device supports it. Longtalk sends OpenAI the text needed to write the answer, never your voice recording.</p></div>
+        <div class="tile">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+          <div><h3>Remembers you.</h3><p>Useful facts carry over to the next talk.</p></div>
         </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
-          <div><h3>English and Korean</h3><p>Talk in English or Korean. The screen, the end phrase and the voices follow your choice.</p></div>
+        <div class="tile wide">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 6v5.6c0 4.6 3.1 8.3 7.5 9.6 4.4-1.3 7.5-5 7.5-9.6V6z"/></svg>
+          <div><h3>Text, not recordings.</h3><p>The AI gets your words, never your voice.</p></div>
+        </div>
+        <div class="tile">
+          <div class="langs"><span>English</span><span>한국어</span></div>
+          <div><h3>Two languages.</h3><p>Screen, end phrase and voices follow.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="note">
-        <div>
-          <h2>Longtalk is on its way</h2>
-          <p>We're getting ready to launch on iPhone in the US and South Korea. Questions, press or partnership enquiries are welcome.</p>
-        </div>
-        <a class="pill solid" href="mailto:longtalk@cqandcompany.com?subject=Longtalk">longtalk@cqandcompany.com</a>
-      </div>
-    </div>
+  <section class="closing">
+    <h2>Coming soon to iPhone.</h2>
+    <p>Launching in the US and South Korea.</p>
+    <a class="pill solid" href="mailto:longtalk@cqandcompany.com?subject=Longtalk">longtalk@cqandcompany.com</a>
   </section>
 </main>
 
 <footer>
-  <span>&copy; 2026 CQ (씨큐). Longtalk is made by CQ.</span>
+  <span>&copy; 2026 CQ. Longtalk is made by CQ.</span>
   <a href="/">cqandcompany.com</a>
 </footer>
 
