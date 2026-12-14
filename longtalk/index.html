@@ -46,9 +46,9 @@
   .pill.ghost { border: 1px solid var(--line); color: var(--fg); }
   .pill svg { width: 18px; height: 18px; }
 
-  .stage { position: relative; display: flex; justify-content: center; }
+  .stage { position: relative; display: flex; flex-direction: column; align-items: center; }
   .stage::before { content: ""; position: absolute; inset: 8% 4% 6%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); filter: blur(10px); }
-  .stage iframe { position: relative; display: block; height: min(790px, calc(100svh - 92px)); min-height: 560px; width: auto; max-width: 100%; aspect-ratio: 390 / 844; border: 0; background: transparent; filter: drop-shadow(0 22px 34px rgba(0,0,0,.22)); }
+  .stage iframe { position: relative; display: block; height: min(740px, calc(100svh - 150px)); min-height: 540px; width: auto; max-width: 100%; aspect-ratio: 390 / 844; border: 0; background: transparent; filter: drop-shadow(0 22px 34px rgba(0,0,0,.22)); }
 
   .band { border-top: 1px solid var(--line); }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 72px 28px; }
@@ -87,6 +87,22 @@
     .note { grid-template-columns: 1fr; }
     .stage iframe { width: min(340px, 100%); height: auto; min-height: 0; }
   }
+
+  /* status pill above the phone: what the app is doing right now (listening, thinking, answering aloud) */
+  .status { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 18px; margin-bottom: 4px; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 650; font-size: 15px; letter-spacing: -.1px; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 8px 22px rgba(0,0,0,.12); transition: background .35s, color .35s; }
+  .status .rec { width: 10px; height: 10px; border-radius: 50%; background: #ff453a; flex: none; }
+  .status.on .rec, .status.think .rec { animation: blink 1s infinite; }
+  .status.ai { background: var(--gold); color: var(--ongold); }
+  .status.ai .rec { background: var(--ongold); }
+  .status .wave { display: inline-flex; gap: 2.5px; align-items: center; height: 14px; }
+  .status .wave i { width: 2.5px; height: 14px; border-radius: 2px; background: currentColor; transform: scaleY(.3); }
+  .status.on .wave i { animation: wv .9s ease-in-out infinite; }
+  .status .wave i:nth-child(2) { animation-delay: -.2s } .status .wave i:nth-child(3) { animation-delay: -.45s } .status .wave i:nth-child(4) { animation-delay: -.1s } .status .wave i:nth-child(5) { animation-delay: -.6s }
+  .status.think .wave { display: none; }
+  .status .tm { opacity: .7; font-weight: 600; }
+  @keyframes wv { 0%,100% { transform: scaleY(.3) } 50% { transform: scaleY(1) } }
+  @keyframes blink { 0%,100% { opacity: .3 } 50% { opacity: 1 } }
+  @media (prefers-reduced-motion: reduce) { .status .rec, .status .wave i { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -114,6 +130,7 @@
       </div>
     </div>
     <div class="stage">
+      <div class="status" id="status" role="status" aria-live="off"><span class="rec"></span><span id="st-label">Listening</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="tm" id="st-time">0:00</span></div>
       <iframe src="hero.html?embed=1" title="Longtalk screen: a spoken question and the answer being read aloud" loading="eager"></iframe>
     </div>
   </section>
@@ -181,5 +198,20 @@
   <a href="/">cqandcompany.com</a>
 </footer>
 
+
+<script>
+// The hero phone (hero.html?embed=1) posts its state each frame: phase listen | think | read, and voice = a word or a sentence is sounding now.
+(() => {
+  const el = document.getElementById('status'), lab = document.getElementById('st-label'), tm = document.getElementById('st-time');
+  const LABEL = { listen: 'Listening', think: 'Thinking', read: 'Longtalk is answering aloud' };
+  let phase = '', p0 = 0;
+  addEventListener('message', e => {
+    const d = e.data; if (!d || !d.longtalk) return;
+    if (d.phase !== phase) { phase = d.phase; p0 = d.t; lab.textContent = LABEL[phase]; el.classList.toggle('ai', phase === 'read'); el.classList.toggle('think', phase === 'think'); }
+    el.classList.toggle('on', !!d.voice);
+    const s = Math.max(0, Math.floor(d.t - p0)); tm.textContent = phase === 'think' ? '' : `0:${String(s).padStart(2, '0')}`;
+  });
+})();
+</script>
 </body>
 </html>

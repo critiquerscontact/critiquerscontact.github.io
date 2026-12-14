@@ -652,11 +652,22 @@ function orphanLines(all) {
 }
 
 
+// ---------- phase for the embedding page (product page voice cues) ----------
+// listen / think / read, and whether a voice is sounding right now (a word just spoken, or a sentence being read)
+function phaseAt(t) { for (const T of TT) { if (t >= T.send && t < T.read) return 'think'; if (t >= T.read && t < T.end) return 'read'; } return 'listen'; }
+function voiceAt(t, ph) {
+  if (ph === 'read') { const T = TT.find(T => t >= T.read && t < T.end); return T.S.some(s => t >= s.start && t < s.start + s.dur); }
+  if (ph === 'listen') { const T = t < T2.ls ? T1 : t < T2.end + 0.3 ? T2 : null; return !!T && T.wordT.concat(T.kwT).some(x => t >= x && t < x + 0.45); }
+  return false;
+}
+function kwAt(t) { return TT.some(T => t >= T.kwT[0] && t < T.read); }
+function post(t) { if (window.parent === window) return; const ph = phaseAt(t); window.parent.postMessage({ longtalk: 1, t, phase: ph, voice: voiceAt(t, ph), kw: kwAt(t) }, '*'); }
+
 // ---------- clock ----------
 let t = P.get('t') != null ? +P.get('t') : 0, playing = !STILL, speed = 1, last = null;
 function frame(now) {
   if (last != null && playing) t = (t + (now - last) / 1000 * speed) % LOOP;
-  last = now; renderAll(t); requestAnimationFrame(frame);
+  last = now; renderAll(t); if (EMBED) post(t); requestAnimationFrame(frame);
 }
 const renderAll = t => { INST.forEach(inst => { bind(inst); render(t); });
   const ck = document.getElementById('clock'); if (ck) ck.textContent = `${t.toFixed(1)} / ${LOOP.toFixed(1)} s`; };
@@ -675,9 +686,12 @@ const renderAll = t => { INST.forEach(inst => { bind(inst); render(t); });
     orphans: orphanLines(), orphansAll: orphanLines(true), f4: { reading: T1.read + 1.4, listening: 2.5 },
     orphans: orphanLines() };
   if (EMBED) {
+    const FZ = P.get('freeze');
+    if (FZ != null) { playing = false; t = +FZ; renderAll(t); post(t); }
     const fit = () => { const s = Math.min((innerWidth - 26) / 390, (innerHeight - 26) / 844); document.getElementById('fitbox').style.transform = `scale(${s})`; };
     fit(); addEventListener('resize', fit);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { renderAll(window.TURN.moments.floating); }
+    if (FZ != null) {}
+    else if (matchMedia('(prefers-reduced-motion: reduce)').matches) { renderAll(window.TURN.moments.floating); post(window.TURN.moments.floating); }
     else { playing = true; requestAnimationFrame(frame); }
   } else if (!STILL) {
     const pb = document.getElementById('play'), sl = document.getElementById('slow');
