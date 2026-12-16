@@ -29,7 +29,8 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --accent: #2447ff; --ink: #0b0b0c; --mute: #66666e; --line: #e4e4e8; --soft: #f4f4f6;
-    --pad: max(clamp(20px, 4vw, 56px), calc((100vw - 1680px) / 2));
+    --col: clamp(1120px, 66vw, 1320px); /* width of the content on a desktop */
+    --pad: max(clamp(20px, 4vw, 56px), calc((100vw - var(--col)) / 2));
     --ease: cubic-bezier(.2, .7, .2, 1);
     --sans: "Wanted Sans Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   }
@@ -47,65 +48,66 @@
   nav div a:hover, .lang:hover { background-size: 100% 3px; }
   .lang { color: var(--mute); }
 
-  .hero { min-height: calc(100svh - 80px); padding: 0 var(--pad) 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .hero { padding: 8px var(--pad) 0; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; }
   .mark { display: flex; justify-content: space-between; touch-action: pan-y; }
-  .mark svg { display: block; overflow: visible; cursor: pointer; width: min(calc((100vw - 2 * var(--pad) - 3vw) / 2), max(150px, calc(100svh - 300px))); -webkit-tap-highlight-color: transparent; }
+  .mark svg { display: block; overflow: visible; cursor: pointer; width: min(calc((100vw - 2 * var(--pad) - 3vw) / 2), max(150px, calc(100svh - 262px))); -webkit-tap-highlight-color: transparent; }
   .mark g { transform-origin: 100px 100px; }
   .ring { fill: none; stroke: var(--ink); stroke-width: 46; }
   .tail { stroke: var(--accent); stroke-width: 42; }
   .say { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
-  h1 { font-size: clamp(30px, 4.1vw, 60px); font-weight: 800; line-height: 1.16; letter-spacing: -.04em; }
-  .biz { padding-bottom: 8px; font-size: 18px; font-weight: 600; color: var(--mute); white-space: nowrap; }
+  h1 { font-size: clamp(30px, 3.4vw, 48px); font-weight: 800; line-height: 1.16; letter-spacing: -.04em; }
+  .biz { padding-bottom: 6px; font-size: 17px; font-weight: 600; color: var(--mute); white-space: nowrap; }
 
-  section { padding: clamp(80px, 10vw, 140px) var(--pad) 0; }
-  h2 { margin-bottom: 18px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  section { padding: clamp(80px, 9vw, 124px) var(--pad) 0; }
+  h2 { margin-bottom: 16px; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
 
   .rows { border-top: 2px solid var(--ink); list-style: none; }
-  .row { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 25em); align-items: center; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); transition: padding .35s var(--ease); }
-  .row::before { content: ""; position: absolute; left: 0; top: 50%; width: 15px; height: 0; background: var(--accent); transform: translateY(-50%); transition: height .35s var(--ease); }
-  .row h3 { font-size: clamp(32px, 5vw, 72px); font-weight: 800; line-height: 1.12; letter-spacing: -.045em; transition: color .25s; }
-  .row p { font-size: 18px; color: var(--mute); transition: color .25s; }
+  .row { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 25em); align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); transition: padding .35s var(--ease); }
+  .row::before { content: ""; position: absolute; left: 0; top: 50%; width: 9px; height: 0; background: var(--accent); transform: translateY(-50%); transition: height .35s var(--ease); }
+  .row h3 { font-size: clamp(30px, 2.7vw, 38px); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; transition: color .25s; }
+  .row p { font-size: 17px; color: var(--mute); transition: color .25s; }
   .rows.live h3 { color: #b4b4bb; }
   .rows.live .on h3, .rows .on p { color: var(--ink); }
-  .row.on { padding-left: 40px; }
+  .row.on { padding-left: 26px; }
   .row.on::before { height: 58%; }
 
   /* products: one <a class="prod"> each. The first is full width, the next ones sit two to a row, and a last one left alone takes the full row. */
   .prods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .prod { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(36px, 5vw, 72px); padding: clamp(28px, 4vw, 56px); border-radius: 36px; background: var(--soft); overflow: hidden; }
+  .prod { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(36px, 4vw, 56px); padding: clamp(28px, 3.2vw, 44px); border-radius: 32px; background: var(--soft); overflow: hidden; }
   .prod:first-child { grid-column: 1 / -1; gap: 8px; }
   .prod:last-child:nth-child(even) { grid-column: 1 / -1; }
   .prod .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
-  .prod h3 { min-width: 0; font-size: clamp(38px, 4.8vw, 72px); font-weight: 800; line-height: .98; letter-spacing: -.045em; }
-  .prod:first-child h3 { font-size: clamp(50px, 10.5vw, 158px); line-height: .9; }
-  .prod .icon { flex: none; width: clamp(52px, 5vw, 76px); border-radius: 23%; }
-  .prod:first-child .icon { width: clamp(56px, 7vw, 104px); }
-  .prod .end { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; font-size: clamp(18px, 1.7vw, 24px); font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
-  .prod small { display: block; margin-top: 2px; font-size: 17px; font-weight: 500; color: var(--mute); }
+  .prod h3 { min-width: 0; font-size: clamp(36px, 3.3vw, 46px); font-weight: 800; line-height: .98; letter-spacing: -.045em; }
+  .prod:first-child h3 { font-size: clamp(50px, 6.2vw, 88px); line-height: .95; }
+  .prod .icon { flex: none; width: clamp(50px, 4vw, 58px); border-radius: 23%; }
+  .prod:first-child .icon { width: clamp(56px, 5.4vw, 76px); }
+  .prod .end { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; font-size: clamp(18px, 1.45vw, 20px); font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+  .prod small { display: block; margin-top: 2px; font-size: 16px; font-weight: 500; color: var(--mute); }
   .prod .go { flex: none; padding-bottom: 4px; font-weight: 700; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 3px no-repeat; transition: background-size .3s; }
   .prod:hover .go { background-size: 100% 7px; }
   .longtalk h3 { font-family: "Bricolage Grotesque", var(--sans); letter-spacing: -.035em; }
-  .wave { display: block; width: calc(100% + 2 * clamp(28px, 4vw, 56px)); margin: 0 calc(-1 * clamp(28px, 4vw, 56px)); height: clamp(110px, 16vw, 230px); }
-  .wave path { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .wave { display: block; width: calc(100% + 2 * clamp(28px, 3.2vw, 44px)); margin: 0 calc(-1 * clamp(28px, 3.2vw, 44px)); height: clamp(110px, 11vw, 150px); }
+  .wave path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
-  .mail { display: block; font-size: min(7.6vw, 137px); font-weight: 800; line-height: 1.15; letter-spacing: -.045em; white-space: nowrap; }
+  .mail { display: block; font-size: clamp(30px, 2.7vw, 38px); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; white-space: nowrap; }
   .mail span { background: linear-gradient(var(--accent), var(--accent)) 0 97% / 0 .07em no-repeat; transition: background-size .5s var(--ease); }
   .mail:hover span, .mail.done span { background-size: 100% .07em; }
-  .after { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; font-size: 17px; font-weight: 500; color: var(--mute); }
+  .after { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; font-size: 16px; font-weight: 500; color: var(--mute); }
   .after a { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 96px; padding: 28px var(--pad) 44px; font-size: 15px; color: var(--mute); }
 
-  @media (min-width: 761px) and (max-aspect-ratio: 1/1) { .hero { min-height: 0; gap: 48px; } }
   @media (max-width: 760px) {
     nav { padding-top: 18px; padding-bottom: 18px; font-size: 15px; }
-    .hero { min-height: calc(100svh - 74px); padding-bottom: 32px; }
+    .hero { min-height: calc(100svh - 74px); padding: 0 var(--pad) 32px; gap: 28px; }
     .mark { flex-direction: column; gap: 14px; }
     .mark svg { width: min(68vw, max(130px, calc((100svh - 290px) / 2))); }
     .mark svg + svg { align-self: flex-end; }
     .say { display: block; }
     .biz { padding: 10px 0 0; }
+    h2 { font-size: 20px; }
     .row { grid-template-columns: 1fr; gap: 4px; padding: 20px 0; }
+    .row h3 { font-size: 32px; }
     .row p { font-size: 17px; }
     .row.on { padding-left: 26px; }
     .row::before { width: 10px; }
